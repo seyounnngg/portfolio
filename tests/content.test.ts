@@ -44,6 +44,13 @@ describe('content', () => {
   });
 });
 
+describe('about', () => {
+  it('has the same career entries in both languages and avoids the word 派兵', () => {
+    expect(getAbout('ko').career.map((e) => e.period)).toEqual(getAbout('ja').career.map((e) => e.period));
+    expect(JSON.stringify(getAbout('ja'))).not.toContain('派兵');
+  });
+});
+
 describe('otherLangPath', () => {
   it('swaps the language prefix and keeps the rest', () => {
     expect(otherLangPath('/ja', 'ko')).toBe('/ko');

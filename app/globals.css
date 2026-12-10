@@ -148,7 +148,16 @@ li::marker { color: var(--faint); }
 /* ---------- about ---------- */
 .entries { list-style: none; padding: 0; border-top: 1px solid var(--line); }
 .entries li { display: flex; flex-wrap: wrap; gap: 0 20px; padding: 10px 0; margin: 0; border-bottom: 1px solid var(--line); }
-.entries .period { color: var(--muted); font-size: 13.5px; min-width: 9em; font-variant-numeric: tabular-nums; }
+.entries .period { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) {
+  .entries li { flex-wrap: nowrap; }
+  .entries .period { flex: none; width: 15em; padding-top: 1px; }
+}
+@media (max-width: 639px) {
+  .entries li { flex-direction: column; }
+}
+.entry-body { flex: 1; min-width: 0; }
+.entry-note { display: block; color: var(--muted); font-size: 14px; }
 .skills div { margin-bottom: 16px; }
 .skills dt { color: var(--strong); font-size: 14px; font-weight: 500; }
 .skills dd { margin: 0; }

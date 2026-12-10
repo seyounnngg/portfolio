@@ -13,7 +13,10 @@ function Entries({ items, empty }: { items: Entry[]; empty: string }) {
       {items.map((e) => (
         <li key={e.text}>
           {e.period && <span className="period">{e.period}</span>}
-          {e.text}
+          <span className="entry-body">
+            {e.text}
+            {e.note && <span className="entry-note">{e.note}</span>}
+          </span>
         </li>
       ))}
     </ul>
@@ -29,6 +32,8 @@ export default async function About({ params }: { params: Promise<{ lang: string
       <h1>{d.aboutTitle}</h1>
       <h2>{d.education}</h2>
       <Entries items={a.education} empty={d.tbd} />
+      <h2>{d.career}</h2>
+      <Entries items={a.career} empty={d.tbd} />
       <h2>{d.certifications}</h2>
       <Entries items={a.certifications} empty={d.tbd} />
       <h2>{d.languages}</h2>

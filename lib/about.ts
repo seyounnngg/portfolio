@@ -1,10 +1,12 @@
 import type { Lang } from './i18n';
 
 // An empty list shows "準備中 / 준비 중" on the page.
-export type Entry = { period: string; text: string };
+// `note` is an optional second line under the text.
+export type Entry = { period: string; text: string; note?: string };
 
 export type About = {
   education: Entry[];
+  career: Entry[];
   certifications: Entry[];
   languages: Entry[];
   skills: { group: string; items: string[] }[];
@@ -15,6 +17,14 @@ const ja: About = {
     {
       period: '2020.03 – 2028.02（卒業予定）',
       text: '韓東大学校（Handong Global University）AI・コンピュータ電子工学部 AIコンピュータ工学科',
+      note: '（兵役のため休学）',
+    },
+  ],
+  career: [
+    {
+      period: '2022.03 – 2023.11',
+      text: '大韓民国陸軍にて兵役（通信兵）',
+      note: 'うち2022年11月から8か月間、国連南スーダン共和国ミッション（UNMISS）韓国軍ハンビッ部隊の一員として南スーダンに派遣。部隊の通信運用を担当',
     },
   ],
   certifications: [
@@ -41,6 +51,14 @@ const ko: About = {
     {
       period: '2020.03 – 2028.02 (졸업 예정)',
       text: '한동대학교 (Handong Global University) AI컴퓨터전자공학부 AI컴퓨터공학과',
+      note: '(병역으로 휴학)',
+    },
+  ],
+  career: [
+    {
+      period: '2022.03 – 2023.11',
+      text: '대한민국 육군 병역(통신병)',
+      note: '그중 2022년 11월부터 8개월간 유엔 남수단 임무단(UNMISS) 한빛부대로 남수단 파병. 부대 통신 운용 담당',
     },
   ],
   certifications: [
