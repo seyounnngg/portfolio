@@ -12,7 +12,7 @@ function Entries({ items, empty }: { items: Entry[]; empty: string }) {
     <ul className="entries">
       {items.map((e) => (
         <li key={e.text}>
-          {e.period && <span className="period">{e.period}</span>}
+          {e.period && <span className="period mono">{e.period}</span>}
           {e.text}
         </li>
       ))}

@@ -16,7 +16,7 @@
 | `content/blog/*.md` | ブログ記事（front matter: `title`, `date`, `lang`, `summary`） |
 | `tests/` | Vitest |
 
-依存は Next.js・React・marked のみ。CSSは素のCSS、外部フォント・解析ツールなし。
+依存は Next.js・React・marked と、フォント（@fontsource の Noto Sans JP / KR・JetBrains Mono。サイト自身から配信し、外部へのリクエストなし）のみ。CSSは素のCSS、解析ツールなし。ダーク表示が既定で、ライトに切り替えられる（localStorage に保存）。
 
 ## 開発
 

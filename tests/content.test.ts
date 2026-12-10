@@ -4,6 +4,7 @@ import { LANGS, t } from '@/lib/i18n';
 import { getAllPosts } from '@/lib/posts';
 import { getProjects } from '@/lib/projects';
 import { otherLangPath } from '@/components/LangSwitch';
+import { isActive } from '@/components/NavLinks';
 
 function keys(o: object, prefix = ''): string[] {
   return Object.entries(o).flatMap(([k, v]) =>
@@ -47,5 +48,22 @@ describe('otherLangPath', () => {
     expect(otherLangPath('/ja', 'ko')).toBe('/ko');
     expect(otherLangPath('/ja/blog/self-hosted-paas', 'ko')).toBe('/ko/blog/self-hosted-paas');
     expect(otherLangPath('/ko/projects', 'ja')).toBe('/ja/projects');
+  });
+});
+
+describe('isActive', () => {
+  it('marks home only on itself and sections on their sub-pages', () => {
+    expect(isActive('/ja', '/ja', '/ja')).toBe(true);
+    expect(isActive('/ja/blog', '/ja', '/ja')).toBe(false);
+    expect(isActive('/ja/blog/self-hosted-paas', '/ja/blog', '/ja')).toBe(true);
+    expect(isActive('/ja/blogx', '/ja/blog', '/ja')).toBe(false);
+  });
+});
+
+describe('development note', () => {
+  it('says how AI was used, in both languages and at the end of the post', () => {
+    for (const lang of LANGS) expect(t(lang).devNote).toContain('Claude Code');
+    const post = getAllPosts().find((p) => p.slug === 'self-hosted-paas');
+    expect(post?.html).toContain('Claude Code');
   });
 });

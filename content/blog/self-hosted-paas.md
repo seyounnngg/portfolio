@@ -96,3 +96,7 @@ Prometheus・node_exporter・cAdvisor・blackbox_exporter・Grafanaを入れま�
 - 確かめた結果は数字で手順書に残す
 
 このサイトのトップにある「サーバーの状態」は、このミニPCが書き出す最小限のJSONを読んで表示しています。
+
+---
+
+※ ここで紹介した実装の多くは生成AI（Claude Code）を使って進めました。設計・判断・検証は私が担当しています。
