@@ -19,7 +19,7 @@ const ja: About = {
       text: '韓東大学校（Handong Global University）AI・コンピュータ電子工学部 AIコンピュータ工学科',
       note: '※兵役・ワーキングホリデーのため休学期間あり',
     },
-    { period: '2025.08 – 2026.02', text: '青山学院大学（日本）交換留学' },
+    { period: '2025.09 – 2026.02', text: '青山学院大学（日本）交換留学' },
   ],
   career: [
     {
@@ -55,7 +55,7 @@ const ko: About = {
       text: '한동대학교 (Handong Global University) AI컴퓨터전자공학부 AI컴퓨터공학과',
       note: '※병역·워킹홀리데이로 휴학 기간 있음',
     },
-    { period: '2025.08 – 2026.02', text: '아오야마가쿠인대학(일본) 교환학생' },
+    { period: '2025.09 – 2026.02', text: '아오야마가쿠인대학(일본) 교환학생' },
   ],
   career: [
     {
