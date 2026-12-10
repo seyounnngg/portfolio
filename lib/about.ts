@@ -18,13 +18,14 @@ const ja: About = {
     },
   ],
   certifications: [
-    { period: '2026.12', text: '日本語能力試験（JLPT）N1' },
-    { period: '2026.09', text: 'G検定（JDLA Deep Learning for GENERAL）' },
     { period: '2026.01', text: 'AWS Certified Cloud Practitioner' },
+    { period: '2026.09', text: 'G検定（JDLA Deep Learning for GENERAL）' },
+    { period: '2026.12', text: '日本語能力試験（JLPT）N1' },
   ],
   languages: [
     { period: '', text: '韓国語 — ネイティブ' },
     { period: '', text: '日本語 — ビジネスレベル（JLPT N1）' },
+    { period: '', text: '英語 — IELTS 6.0' },
   ],
   skills: [
     { group: 'インフラ・運用', items: ['Linux（Ubuntu Server）', 'Docker', 'Ansible', 'Nginx Proxy Manager', 'ufw / fail2ban', 'systemd'] },
@@ -43,13 +44,14 @@ const ko: About = {
     },
   ],
   certifications: [
-    { period: '2026.12', text: '일본어능력시험(JLPT) N1' },
-    { period: '2026.09', text: 'G검정 (JDLA Deep Learning for GENERAL)' },
     { period: '2026.01', text: 'AWS Certified Cloud Practitioner' },
+    { period: '2026.09', text: 'G검정 (JDLA Deep Learning for GENERAL)' },
+    { period: '2026.12', text: '일본어능력시험(JLPT) N1' },
   ],
   languages: [
-    { period: '', text: '한국어 — 원어민' },
+    { period: '', text: '한국어 — 모국어' },
     { period: '', text: '일본어 — 비즈니스 수준 (JLPT N1)' },
+    { period: '', text: '영어 — IELTS 6.0' },
   ],
   skills: [
     { group: '인프라·운영', items: ['Linux (Ubuntu Server)', 'Docker', 'Ansible', 'Nginx Proxy Manager', 'ufw / fail2ban', 'systemd'] },
