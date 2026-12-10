@@ -81,6 +81,7 @@ const ja: Project[] = [
       '/graph（24時間のCPU・メモリ・応答時間のPNG）生成時の最大メモリ 91.5MiB / 上限512MiB。',
     ],
     stack: ['Python', 'FastAPI', 'SQLite', 'Ollama', 'faster-whisper', 'Telegram Bot API', 'DevOps Hub でデプロイ'],
+    repoUrl: 'https://github.com/seyounnngg/inbox-bot',
   },
 ];
 
@@ -151,6 +152,7 @@ const ko: Project[] = [
       '/graph(24시간 CPU·메모리·응답 시간 PNG) 생성 때 최대 메모리 91.5MiB / 제한 512MiB.',
     ],
     stack: ['Python', 'FastAPI', 'SQLite', 'Ollama', 'faster-whisper', 'Telegram Bot API', 'DevOps Hub로 배포'],
+    repoUrl: 'https://github.com/seyounnngg/inbox-bot',
   },
 ];
 
