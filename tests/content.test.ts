@@ -5,7 +5,7 @@ import { getAllPosts } from '@/lib/posts';
 import { getProjects } from '@/lib/projects';
 import { otherLangPath } from '@/components/LangSwitch';
 import { isActive } from '@/components/NavLinks';
-import { formatUpdated } from '@/components/StatusWidget';
+import { formatAvailability, formatBackup } from '@/components/StatusLine';
 
 function keys(o: object, prefix = ''): string[] {
   return Object.entries(o).flatMap(([k, v]) =>
@@ -69,9 +69,14 @@ describe('development note', () => {
   });
 });
 
-describe('formatUpdated', () => {
-  it('shows UTC+9 time as YYYY-MM-DD HH:mm', () => {
-    expect(formatUpdated('2026-12-10T05:10:00Z')).toBe('2026-12-10 14:10');
-    expect(formatUpdated('2026-12-10T15:05:00Z')).toBe('2026-12-11 00:05');
+describe('status line formatting', () => {
+  it('shows availability with one decimal, never rounded up', () => {
+    expect(formatAvailability(100)).toBe('100.0%');
+    expect(formatAvailability(99.97)).toBe('99.9%');
+    expect(formatAvailability(99.77)).toBe('99.7%');
+  });
+
+  it('shows the backup date as MM-DD', () => {
+    expect(formatBackup('2026-12-10')).toBe('12-10');
   });
 });

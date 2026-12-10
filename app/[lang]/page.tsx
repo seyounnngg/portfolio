@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import StatusWidget from '@/components/StatusWidget';
 import { type Lang, t } from '@/lib/i18n';
 import { getPublishedPosts } from '@/lib/posts';
 import { getProjects } from '@/lib/projects';
@@ -17,8 +16,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </p>
         <p className="intro-text">{d.intro}</p>
       </section>
-
-      <StatusWidget dict={d.status} />
 
       <section aria-labelledby="featured">
         <h2 id="featured" className="label">{d.featured}</h2>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
+import StatusLine from '@/components/StatusLine';
 import { GITHUB_URL, LANGS, isLang, t } from '@/lib/i18n';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
@@ -45,8 +46,11 @@ export default async function LangLayout({ children, params }: { children: React
         <main className="page">{children}</main>
         <footer className="foot">
           <div className="foot-inner">
-            <a href={GITHUB_URL}>GitHub</a>
-            <a href={`${GITHUB_URL}/portfolio`}>{d.footer}</a>
+            <StatusLine dict={d.status} />
+            <span className="foot-links">
+              <a href={GITHUB_URL}>GitHub</a>
+              <a href={`${GITHUB_URL}/portfolio`}>{d.footer}</a>
+            </span>
           </div>
         </footer>
       </body>
