@@ -51,7 +51,7 @@ const ja = {
   status: {
     title: 'このサイトは自宅サーバーで動いています',
     subtitle: 'ミニPC 1台（Ubuntu Server）',
-    availability: '稼働率（直近7日）',
+    availability: 'サーバー稼働率（監視開始以降・最大7日）',
     services: '稼働中のサービス',
     backup: '最終バックアップ',
     updated: '最終更新',
@@ -109,7 +109,7 @@ const ko: Dict = {
   status: {
     title: '이 사이트는 제 홈서버에서 돌고 있습니다',
     subtitle: '미니 PC 1대 (Ubuntu Server)',
-    availability: '가동률 (최근 7일)',
+    availability: '서버 가동률 (모니터링 시작 이후·최대 7일)',
     services: '실행 중인 서비스',
     backup: '마지막 백업',
     updated: '최근 갱신',
