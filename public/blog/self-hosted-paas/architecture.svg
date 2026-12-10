@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif">
+  <title id="t">自宅サーバーの構成</title>
+  <desc id="d">利用者のブラウザからCloudflare、自宅ルーター、ミニPC上のNginx Proxy Managerを経由して、DevOps Hubと各アプリのコンテナに届く。</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5f6670"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #ffffff; stroke: #c9cdd3; stroke-width: 1.2; }
+    .edge { fill: #f6f7f9; stroke: #c9cdd3; stroke-width: 1.2; }
+    .host { fill: #eef5fc; stroke: #0b6bcb; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .app { fill: #ffffff; stroke: #0b6bcb; stroke-width: 1.2; }
+    .h { font-size: 14px; font-weight: 600; fill: #1c1e21; }
+    .s { font-size: 11px; fill: #5f6670; }
+    .line { stroke: #5f6670; stroke-width: 1.4; fill: none; }
+  </style>
+
+  <rect class="box" x="90" y="8" width="180" height="44" rx="8"/>
+  <text class="h" x="180" y="35" text-anchor="middle">利用者のブラウザ</text>
+  <path class="line" d="M180 52 V74" marker-end="url(#a)"/>
+
+  <rect class="edge" x="60" y="80" width="240" height="56" rx="8"/>
+  <text class="h" x="180" y="103" text-anchor="middle">Cloudflare</text>
+  <text class="s" x="180" y="122" text-anchor="middle">DNS・プロキシ（HTTPS）</text>
+  <path class="line" d="M180 136 V158" marker-end="url(#a)"/>
+
+  <rect class="edge" x="60" y="164" width="240" height="56" rx="8"/>
+  <text class="h" x="180" y="187" text-anchor="middle">自宅ルーター</text>
+  <text class="s" x="180" y="206" text-anchor="middle">必要なポートだけ転送</text>
+  <path class="line" d="M180 220 V250" marker-end="url(#a)"/>
+
+  <rect class="host" x="12" y="256" width="336" height="256" rx="12"/>
+  <text class="s" x="26" y="276">ミニPC（Ubuntu Server / Docker）</text>
+
+  <rect class="box" x="60" y="288" width="240" height="56" rx="8"/>
+  <text class="h" x="180" y="311" text-anchor="middle">Nginx Proxy Manager</text>
+  <text class="s" x="180" y="330" text-anchor="middle">サブドメインごとに振り分け・証明書</text>
+
+  <path class="line" d="M180 344 V362 H66 V384" marker-end="url(#a)"/>
+  <path class="line" d="M180 362 V384" marker-end="url(#a)"/>
+  <path class="line" d="M180 362 H294 V384" marker-end="url(#a)"/>
+
+  <rect class="app" x="24" y="390" width="96" height="58" rx="8"/>
+  <text class="h" x="72" y="414" text-anchor="middle">DevOps</text>
+  <text class="h" x="72" y="432" text-anchor="middle">Hub</text>
+
+  <rect class="app" x="132" y="390" width="96" height="58" rx="8"/>
+  <text class="h" x="180" y="414" text-anchor="middle">アプリ</text>
+  <text class="s" x="180" y="432" text-anchor="middle">このサイトなど</text>
+
+  <rect class="app" x="240" y="390" width="96" height="58" rx="8"/>
+  <text class="h" x="288" y="414" text-anchor="middle">アプリ</text>
+  <text class="s" x="288" y="432" text-anchor="middle">…</text>
+
+  <text class="s" x="180" y="474" text-anchor="middle">アプリはサーバー内部からしか届かない</text>
+  <text class="s" x="180" y="490" text-anchor="middle">アドレスで待ち受ける</text>
+</svg>

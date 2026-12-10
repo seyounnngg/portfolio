@@ -41,7 +41,8 @@ export function parsePost(slug: string, source: string): Post {
     lang: meta.lang,
     summary: meta.summary ?? '',
     draft: meta.draft === 'true',
-    html: marked.parse(m[2], { async: false }),
+    // HTML comments are notes for the author; drop them so they never reach the page source.
+    html: marked.parse(m[2].replace(/<!--[\s\S]*?-->/g, ''), { async: false }),
   };
 }
 
@@ -57,12 +58,17 @@ export function getAllPosts(dir: string = POSTS_DIR): Post[] {
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
 }
 
-/** Posts that are built and listed on the site (drafts left out). */
-export function getPublishedPosts(dir: string = POSTS_DIR): Post[] {
-  return getAllPosts(dir).filter((p) => !p.draft);
+/** Drafts are shown only by the local dev server (`npm run dev`), never in a production build. */
+export function showDrafts(): boolean {
+  return process.env.NODE_ENV === 'development';
 }
 
-/** A published post, or undefined (drafts are never served). */
-export function getPost(slug: string, dir: string = POSTS_DIR): Post | undefined {
-  return getPublishedPosts(dir).find((p) => p.slug === slug);
+/** Posts that are built and listed on the site (drafts left out outside `npm run dev`). */
+export function getPublishedPosts(dir: string = POSTS_DIR, includeDrafts: boolean = showDrafts()): Post[] {
+  return getAllPosts(dir).filter((p) => includeDrafts || !p.draft);
+}
+
+/** A published post, or undefined (drafts only in `npm run dev`). */
+export function getPost(slug: string, dir: string = POSTS_DIR, includeDrafts: boolean = showDrafts()): Post | undefined {
+  return getPublishedPosts(dir, includeDrafts).find((p) => p.slug === slug);
 }

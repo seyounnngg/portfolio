@@ -22,6 +22,7 @@ export default async function Blog({ params }: { params: Promise<{ lang: string 
             <p className="meta">
               <time dateTime={p.date}>{p.date}</time>
               {p.lang !== lang && d.postLangNote && <span className="badge">{d.postLangNote}</span>}
+              {p.draft && <span className="badge">{d.draft}</span>}
             </p>
             {p.summary && <p className="muted">{p.summary}</p>}
           </li>

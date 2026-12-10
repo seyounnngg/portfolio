@@ -36,7 +36,8 @@ describe('content', () => {
     const text = JSON.stringify(LANGS.map((l) => [getProjects(l), getAbout(l), t(l)])) +
       getAllPosts().map((p) => p.html).join('\n');
     const bad = [/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g, /[a-z\d]:\d{2,5}\b/g, /web-\d{6,}|handong|npm-app|vol-[a-z]/g];
-    const hits = bad.flatMap((re) => text.match(re) ?? []);
+    // 172.17.0.1 is Docker's default bridge gateway (same on every host), used in the blog on purpose.
+    const hits = bad.flatMap((re) => text.match(re) ?? []).filter((h) => h !== '172.17.0.1');
     expect(hits).toEqual([]);
   });
 });

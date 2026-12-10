@@ -11,6 +11,13 @@ describe('posts', () => {
     expect(p.html).toContain('<h1>H</h1>');
   });
 
+  it('drops HTML comments so author notes never reach the page', () => {
+    const p = parsePost('a', '---\ntitle: T\ndate: 2026-12-10\nlang: ja\n---\nkeep<!-- hidden note -->\n\n<!--\nhidden block\n-->\nend');
+    expect(p.html).not.toContain('hidden');
+    expect(p.html).toContain('keep');
+    expect(p.html).toContain('end');
+  });
+
   it('rejects posts without required fields', () => {
     expect(() => parsePost('a', 'no front matter')).toThrow();
     expect(() => parsePost('a', '---\ntitle: T\nlang: ja\n---\nx')).toThrow(/date/);
@@ -31,6 +38,8 @@ describe('posts', () => {
     expect(getAllPosts(dir).map((p) => p.slug)).toEqual(['wip', 'pub']);
     expect(getPublishedPosts(dir).map((p) => p.slug)).toEqual(['pub']);
     expect(getPost('wip', dir)).toBeUndefined();
+    expect(getPublishedPosts(dir, true).map((p) => p.slug)).toEqual(['wip', 'pub']);
+    expect(getPost('wip', dir, true)?.title).toBe('W');
     expect(getPost('pub', dir)?.title).toBe('P');
     expect(() => parsePost('a', '---\ntitle: T\ndate: 2026-01-01\nlang: ja\ndraft: yes\n---\nx')).toThrow(/draft/);
   });

@@ -32,7 +32,7 @@ const ja: Project[] = [
     result: [
       '本番移行の停止時間は約5分（計画は15〜20分）。',
       '自作アプリ3つ＋このサイトを運用中。バックエンドの自動テストは98件（2026-12-09時点）。',
-      '外部から到達できる入口はHTTP/HTTPSとSSHだけになった。',
+      '外部から届く入口を、必要なポートの転送だけに絞った。',
     ],
     stack: ['Node.js (Express)', 'MySQL', 'React + Vite', 'Docker', 'Nginx Proxy Manager', 'Cloudflare', 'GitHub Actions（セルフホストランナー）'],
     repoUrl: 'https://github.com/seyounnngg/devops-hub',
@@ -103,7 +103,7 @@ const ko: Project[] = [
     result: [
       '실제 전환 중단 시간 약 5분(계획 15~20분).',
       '직접 만든 앱 3개 + 이 사이트를 운영 중. 백엔드 자동 테스트 98개(2026-12-09 기준).',
-      '외부에서 닿는 입구가 HTTP/HTTPS와 SSH뿐이 됐다.',
+      '외부에서 닿는 입구를 필요한 포트 포워딩만으로 줄였다.',
     ],
     stack: ['Node.js (Express)', 'MySQL', 'React + Vite', 'Docker', 'Nginx Proxy Manager', 'Cloudflare', 'GitHub Actions (셀프 호스트 러너)'],
     repoUrl: 'https://github.com/seyounnngg/devops-hub',

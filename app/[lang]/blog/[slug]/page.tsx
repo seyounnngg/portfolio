@@ -30,6 +30,7 @@ export default async function PostPage({ params }: { params: Params }) {
       <h1>{post.title}</h1>
       <p className="meta">
         <time dateTime={post.date}>{post.date}</time>
+        {post.draft && <span className="badge">{d.draft}</span>}
       </p>
       <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
     </article>
