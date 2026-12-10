@@ -44,9 +44,7 @@ describe('posts', () => {
     expect(() => parsePost('a', '---\ntitle: T\ndate: 2026-01-01\nlang: ja\ndraft: yes\n---\nx')).toThrow(/draft/);
   });
 
-  it('loads the real posts; the first post stays a draft until reviewed', () => {
-    const first = getAllPosts().find((p) => p.slug === 'self-hosted-paas');
-    expect(first?.draft).toBe(true);
-    expect(getPublishedPosts().map((p) => p.slug)).not.toContain('self-hosted-paas');
+  it('loads the real posts', () => {
+    expect(getPublishedPosts(undefined, false).map((p) => p.slug)).toContain('self-hosted-paas');
   });
 });
