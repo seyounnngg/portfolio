@@ -46,7 +46,8 @@ describe('content', () => {
 
 describe('about', () => {
   it('has the same career entries in both languages and avoids the word 派兵', () => {
-    expect(getAbout('ko').career.map((e) => e.period)).toEqual(getAbout('ja').career.map((e) => e.period));
+    expect(getAbout('ko').career.length).toBe(getAbout('ja').career.length);
+    expect(getAbout('ko').education.length).toBe(getAbout('ja').education.length);
     expect(JSON.stringify(getAbout('ja'))).not.toContain('派兵');
   });
 });

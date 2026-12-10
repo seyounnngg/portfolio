@@ -17,8 +17,9 @@ const ja: About = {
     {
       period: '2020.03 – 2028.02（卒業予定）',
       text: '韓東大学校（Handong Global University）AI・コンピュータ電子工学部 AIコンピュータ工学科',
-      note: '（兵役のため休学）',
+      note: '※兵役・ワーキングホリデーのため休学期間あり',
     },
+    { period: '2025.08 – 2026.02', text: '青山学院大学（日本）交換留学' },
   ],
   career: [
     {
@@ -26,6 +27,7 @@ const ja: About = {
       text: '大韓民国陸軍にて兵役（通信兵）',
       note: 'うち2022年11月から8か月間、国連南スーダン共和国ミッション（UNMISS）韓国軍ハンビッ部隊の一員として南スーダンに派遣。部隊の通信運用を担当',
     },
+    { period: '2023.12 から6か月間', text: 'オーストラリアにてワーキングホリデー', note: '英語圏での生活を経験' },
   ],
   certifications: [
     { period: '2026.01', text: 'AWS Certified Cloud Practitioner' },
@@ -51,8 +53,9 @@ const ko: About = {
     {
       period: '2020.03 – 2028.02 (졸업 예정)',
       text: '한동대학교 (Handong Global University) AI컴퓨터전자공학부 AI컴퓨터공학과',
-      note: '(병역으로 휴학)',
+      note: '※병역·워킹홀리데이로 휴학 기간 있음',
     },
+    { period: '2025.08 – 2026.02', text: '아오야마가쿠인대학(일본) 교환학생' },
   ],
   career: [
     {
@@ -60,6 +63,7 @@ const ko: About = {
       text: '대한민국 육군 병역(통신병)',
       note: '그중 2022년 11월부터 8개월간 유엔 남수단 임무단(UNMISS) 한빛부대로 남수단 파병. 부대 통신 운용 담당',
     },
+    { period: '2023.12부터 6개월간', text: '호주 워킹홀리데이', note: '영어권 생활 경험' },
   ],
   certifications: [
     { period: '2026.01', text: 'AWS Certified Cloud Practitioner' },
