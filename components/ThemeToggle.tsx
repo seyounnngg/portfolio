@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react';
 
 type Theme = 'dark' | 'light';
+type Labels = { light: string; dark: string; toLight: string; toDark: string };
 
-/** Switches between the dark default and light; the choice is kept in localStorage. */
-export default function ThemeToggle({ toLight, toDark }: { toLight: string; toDark: string }) {
+/** Text link that switches between the dark default and light; the choice is kept in localStorage. */
+export default function ThemeToggle({ labels }: { labels: Labels }) {
   const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
@@ -13,14 +14,12 @@ export default function ThemeToggle({ toLight, toDark }: { toLight: string; toDa
   }, []);
 
   const next: Theme = theme === 'dark' ? 'light' : 'dark';
-  const label = next === 'light' ? toLight : toDark;
 
   return (
     <button
       type="button"
       className="theme"
-      aria-label={label}
-      title={label}
+      aria-label={next === 'light' ? labels.toLight : labels.toDark}
       onClick={() => {
         document.documentElement.dataset.theme = next;
         try {
@@ -29,7 +28,7 @@ export default function ThemeToggle({ toLight, toDark }: { toLight: string; toDa
         setTheme(next);
       }}
     >
-      {theme === 'dark' ? '☾ dark' : '☀ light'}
+      {next === 'light' ? labels.light : labels.dark}
     </button>
   );
 }

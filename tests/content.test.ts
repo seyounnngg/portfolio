@@ -5,6 +5,7 @@ import { getAllPosts } from '@/lib/posts';
 import { getProjects } from '@/lib/projects';
 import { otherLangPath } from '@/components/LangSwitch';
 import { isActive } from '@/components/NavLinks';
+import { formatUpdated } from '@/components/StatusWidget';
 
 function keys(o: object, prefix = ''): string[] {
   return Object.entries(o).flatMap(([k, v]) =>
@@ -65,5 +66,12 @@ describe('development note', () => {
     for (const lang of LANGS) expect(t(lang).devNote).toContain('Claude Code');
     const post = getAllPosts().find((p) => p.slug === 'self-hosted-paas');
     expect(post?.html).toContain('Claude Code');
+  });
+});
+
+describe('formatUpdated', () => {
+  it('shows UTC+9 time as YYYY-MM-DD HH:mm', () => {
+    expect(formatUpdated('2026-12-10T05:10:00Z')).toBe('2026-12-10 14:10');
+    expect(formatUpdated('2026-12-10T15:05:00Z')).toBe('2026-12-11 00:05');
   });
 });

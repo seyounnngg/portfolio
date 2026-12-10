@@ -10,24 +10,24 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const posts = getPublishedPosts().slice(0, 3);
   return (
     <>
-      <h1 className="sr-only">{d.name}</h1>
-      <p className="lead">{d.intro}</p>
+      <section className="intro">
+        <h1>{d.name}</h1>
+        <p className="intro-sub">
+          {d.nameSub} · {d.tagline}
+        </p>
+        <p className="intro-text">{d.intro}</p>
+      </section>
 
-      <StatusWidget lang={lang} dict={d.status} />
+      <StatusWidget dict={d.status} />
 
       <section aria-labelledby="featured">
-        <h2 id="featured" className="section-title">{d.featured}</h2>
-        <ul className="mini-list">
+        <h2 id="featured" className="label">{d.featured}</h2>
+        <ul className="rows">
           {getProjects(lang).map((p) => (
             <li key={p.id}>
-              <Link href={`/${lang}/projects#${p.id}`} className="mini">
-                <span className="mini-title">{p.title}</span>
-                <span className="mini-text">{p.summary}</span>
-                <span className="tags">
-                  {p.stack.slice(0, 4).map((s) => (
-                    <span key={s}>{s}</span>
-                  ))}
-                </span>
+              <Link href={`/${lang}/projects#${p.id}`} className="row">
+                <span className="row-title">{p.title}</span>
+                <span className="row-text">{p.summary}</span>
               </Link>
             </li>
           ))}
@@ -39,14 +39,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {posts.length > 0 && (
         <section aria-labelledby="latest">
-          <h2 id="latest" className="section-title">{d.latestPosts}</h2>
-          <ul className="mini-list">
+          <h2 id="latest" className="label">{d.latestPosts}</h2>
+          <ul className="rows">
             {posts.map((p) => (
               <li key={p.slug}>
-                <Link href={`/${lang}/blog/${p.slug}`} className="mini">
-                  <time className="mono muted" dateTime={p.date}>{p.date}</time>
-                  <span className="mini-title">{p.title}</span>
-                  {p.summary && <span className="mini-text">{p.summary}</span>}
+                <Link href={`/${lang}/blog/${p.slug}`} className="row row-dated">
+                  <time className="num" dateTime={p.date}>{p.date}</time>
+                  <span className="row-title">{p.title}</span>
                 </Link>
               </li>
             ))}

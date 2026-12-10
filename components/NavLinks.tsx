@@ -20,7 +20,6 @@ export default function NavLinks({ lang, items }: { lang: Lang; items: readonly 
         const active = isActive(pathname, href, home);
         return (
           <Link key={href} href={href} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined}>
-            <span className="nav-line" aria-hidden="true" />
             {label}
           </Link>
         );

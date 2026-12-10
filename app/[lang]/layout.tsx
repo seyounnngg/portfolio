@@ -1,13 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
-import Sidebar from '@/components/Sidebar';
+import Header from '@/components/Header';
 import { GITHUB_URL, LANGS, isLang, t } from '@/lib/i18n';
-import '@fontsource/noto-sans-jp/400.css';
-import '@fontsource/noto-sans-jp/700.css';
-import '@fontsource/noto-sans-kr/400.css';
-import '@fontsource/noto-sans-kr/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import 'pretendard-jp/dist/web/variable/pretendardvariable-jp-dynamic-subset.css';
 import '../globals.css';
 
 export const dynamicParams = false;
@@ -28,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   };
 }
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#101214' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0a0a0a' };
 
 // Dark is the default; a saved choice ("light") is applied before the first paint.
 const THEME_SCRIPT = `try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}`;
@@ -43,15 +41,14 @@ export default async function LangLayout({ children, params }: { children: React
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <div className="shell">
-          <Sidebar lang={lang} dict={d} />
-          <main className="content">
-            {children}
-            <footer>
-              <a href={`${GITHUB_URL}/portfolio`}>{d.footer}</a>
-            </footer>
-          </main>
-        </div>
+        <Header lang={lang} dict={d} />
+        <main className="page">{children}</main>
+        <footer className="foot">
+          <div className="foot-inner">
+            <a href={GITHUB_URL}>GitHub</a>
+            <a href={`${GITHUB_URL}/portfolio`}>{d.footer}</a>
+          </div>
+        </footer>
       </body>
     </html>
   );

@@ -1,26 +1,33 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { Dict, Lang } from '@/lib/i18n';
+import type { Dict } from '@/lib/i18n';
 import type { PublicStatus } from '@/lib/status';
 
 type State = { kind: 'loading' } | { kind: 'ok'; data: PublicStatus } | { kind: 'error' };
 
 const REFRESH_MS = 60_000;
 
-function formatTime(iso: string, lang: Lang): string {
-  return new Intl.DateTimeFormat(lang === 'ja' ? 'ja-JP' : 'ko-KR', {
-    timeZone: 'Asia/Tokyo',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  }).format(new Date(iso));
+/** "2026-12-10 14:10" in Japan/Korea time (both UTC+9). */
+export function formatUpdated(iso: string): string {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tokyo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    })
+      .formatToParts(new Date(iso))
+      .map((x) => [x.type, x.value]),
+  );
+  return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 
-/** A small terminal-style panel with the public server figures. */
-export default function StatusWidget({ lang, dict }: { lang: Lang; dict: Dict['status'] }) {
+/** Status card: overall state, three figures, and when the host last wrote them. */
+export default function StatusWidget({ dict }: { dict: Dict['status'] }) {
   const [state, setState] = useState<State>({ kind: 'loading' });
 
   useEffect(() => {
@@ -44,45 +51,34 @@ export default function StatusWidget({ lang, dict }: { lang: Lang; dict: Dict['s
 
   const dash = '—';
   const d = state.kind === 'ok' ? state.data : null;
-  const live = d ? (d.stale ? 'stale' : 'online') : state.kind === 'loading' ? '…' : 'offline';
+  const ok = d !== null && !d.stale;
+  const headline =
+    state.kind === 'loading' ? dict.loading : state.kind === 'error' ? dict.unavailable : ok ? dict.operational : dict.stale;
 
   return (
-    <section className="term" aria-live="polite" aria-label={dict.title}>
-      <div className="term-bar">
-        <span className="term-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="term-title">status — {dict.subtitle}</span>
-        <span className={`term-live ${live === 'online' ? 'is-ok' : 'is-off'}`}>● {live}</span>
+    <section className="status" aria-live="polite" aria-label={dict.title}>
+      <div className="status-head">
+        <span className={`dot ${ok ? 'dot-ok' : 'dot-off'}`} aria-hidden="true" />
+        <span className="status-state">{headline}</span>
+        <span className="status-sub">{dict.title}</span>
       </div>
-      <div className="term-body">
-        <p className="term-cmd">
-          <span className="term-prompt" aria-hidden="true">$</span> status --public
-        </p>
-        <p className="term-note"># {dict.title}</p>
-        <dl className="term-grid">
-          <div>
-            <dt>{dict.availability}</dt>
-            <dd>{d?.availability7d != null ? `${d.availability7d.toFixed(2)}%` : dash}</dd>
-          </div>
-          <div>
-            <dt>{dict.services}</dt>
-            <dd>{d?.servicesRunning != null ? `${d.servicesRunning}` : dash}</dd>
-          </div>
-          <div>
-            <dt>{dict.backup}</dt>
-            <dd>{d?.lastBackupDate ?? dash}</dd>
-          </div>
-        </dl>
-        <p className="term-foot">
-          {state.kind === 'loading' && dict.loading}
-          {state.kind === 'error' && dict.unavailable}
-          {d && (d.stale ? dict.stale : `${dict.updated} ${formatTime(d.generatedAt, lang)} JST`)}
-          <span className="term-cursor" aria-hidden="true" />
-        </p>
-      </div>
+      <dl className="status-grid">
+        <div>
+          <dt>{dict.availability}</dt>
+          <dd className="num">{d?.availability7d != null ? `${d.availability7d.toFixed(2)}%` : dash}</dd>
+        </div>
+        <div>
+          <dt>{dict.services}</dt>
+          <dd className="num">{d?.servicesRunning ?? dash}</dd>
+        </div>
+        <div>
+          <dt>{dict.backup}</dt>
+          <dd className="num">{d?.lastBackupDate ?? dash}</dd>
+        </div>
+      </dl>
+      <p className="status-foot">
+        {dict.updated} <span className="num">{d ? `${formatUpdated(d.generatedAt)} ${dict.tz}` : dash}</span>
+      </p>
     </section>
   );
 }

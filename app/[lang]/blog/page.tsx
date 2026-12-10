@@ -20,7 +20,7 @@ export default async function Blog({ params }: { params: Promise<{ lang: string 
           <li key={p.slug}>
             <Link href={`/${lang}/blog/${p.slug}`}>{p.title}</Link>
             <p className="meta">
-              <time className="mono" dateTime={p.date}>{p.date}</time>
+              <time className="num" dateTime={p.date}>{p.date}</time>
               {p.lang !== lang && d.postLangNote && <span className="badge">{d.postLangNote}</span>}
               {p.draft && <span className="badge">{d.draft}</span>}
             </p>

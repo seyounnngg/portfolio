@@ -10,9 +10,9 @@ export default async function Projects({ params }: { params: Promise<{ lang: str
   const lang = (await params).lang as Lang;
   const d = t(lang);
   const steps = [
-    ['01', d.problem, 'problem'],
-    ['02', d.did, 'did'],
-    ['03', d.result, 'result'],
+    [d.problem, 'problem'],
+    [d.did, 'did'],
+    [d.result, 'result'],
   ] as const;
   return (
     <>
@@ -26,11 +26,9 @@ export default async function Projects({ params }: { params: Promise<{ lang: str
           <h2>{p.title}</h2>
           <p className="summary">{p.summary}</p>
           <dl className="flow">
-            {steps.map(([n, label, key]) => (
+            {steps.map(([label, key]) => (
               <div key={key} className={`flow-row flow-${key}`}>
-                <dt>
-                  <span className="mono">{n}</span> {label}
-                </dt>
+                <dt>{label}</dt>
                 <dd>
                   <ul>{p[key].map((x) => <li key={x}>{x}</li>)}</ul>
                 </dd>
