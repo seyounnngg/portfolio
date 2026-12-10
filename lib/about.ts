@@ -1,17 +1,31 @@
 import type { Lang } from './i18n';
 
-// Unknown items stay empty and the page shows "準備中 / 준비 중".
+// An empty list shows "準備中 / 준비 중" on the page.
 export type Entry = { period: string; text: string };
 
 export type About = {
   education: Entry[];
   certifications: Entry[];
+  languages: Entry[];
   skills: { group: string; items: string[] }[];
 };
 
 const ja: About = {
-  education: [],
-  certifications: [{ period: '', text: '日本語能力試験（JLPT）N1' }],
+  education: [
+    {
+      period: '2020.03 – 2028.02（卒業予定）',
+      text: '韓東大学校（Handong Global University）AI・コンピュータ電子工学部 AIコンピュータ工学科',
+    },
+  ],
+  certifications: [
+    { period: '2026.12', text: '日本語能力試験（JLPT）N1' },
+    { period: '2026.09', text: 'G検定（JDLA Deep Learning for GENERAL）' },
+    { period: '2026.01', text: 'AWS Certified Cloud Practitioner' },
+  ],
+  languages: [
+    { period: '', text: '韓国語 — ネイティブ' },
+    { period: '', text: '日本語 — ビジネスレベル（JLPT N1）' },
+  ],
   skills: [
     { group: 'インフラ・運用', items: ['Linux（Ubuntu Server）', 'Docker', 'Ansible', 'Nginx Proxy Manager', 'ufw / fail2ban', 'systemd'] },
     { group: 'クラウド・ネットワーク', items: ['Cloudflare（DNS・R2）', 'Let’s Encrypt'] },
@@ -22,8 +36,21 @@ const ja: About = {
 };
 
 const ko: About = {
-  education: [],
-  certifications: [{ period: '', text: '일본어능력시험(JLPT) N1' }],
+  education: [
+    {
+      period: '2020.03 – 2028.02 (졸업 예정)',
+      text: '한동대학교 (Handong Global University) AI컴퓨터전자공학부 AI컴퓨터공학과',
+    },
+  ],
+  certifications: [
+    { period: '2026.12', text: '일본어능력시험(JLPT) N1' },
+    { period: '2026.09', text: 'G검정 (JDLA Deep Learning for GENERAL)' },
+    { period: '2026.01', text: 'AWS Certified Cloud Practitioner' },
+  ],
+  languages: [
+    { period: '', text: '한국어 — 원어민' },
+    { period: '', text: '일본어 — 비즈니스 수준 (JLPT N1)' },
+  ],
   skills: [
     { group: '인프라·운영', items: ['Linux (Ubuntu Server)', 'Docker', 'Ansible', 'Nginx Proxy Manager', 'ufw / fail2ban', 'systemd'] },
     { group: '클라우드·네트워크', items: ['Cloudflare (DNS·R2)', 'Let’s Encrypt'] },

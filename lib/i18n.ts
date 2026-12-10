@@ -34,6 +34,7 @@ const ja = {
   aboutTitle: '自己紹介',
   education: '学歴',
   certifications: '資格',
+  languages: '語学',
   skills: '技術スタック',
   tbd: '準備中',
   status: {
@@ -79,6 +80,7 @@ const ko: Dict = {
   aboutTitle: '자기소개',
   education: '학력',
   certifications: '자격',
+  languages: '언어',
   skills: '기술 스택',
   tbd: '준비 중',
   status: {

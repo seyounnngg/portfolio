@@ -2,6 +2,7 @@
 title: 自宅ミニPCでPaaSを運用した話
 date: 2026-12-10
 lang: ja
+draft: true
 summary: 自作のデプロイ基盤「DevOps Hub」を古いノートPCからミニPCへ移し、バックアップ・監視・コード化まで整えた記録。
 ---
 

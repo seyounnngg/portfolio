@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { type Lang, t } from '@/lib/i18n';
-import { getAllPosts } from '@/lib/posts';
+import { getPublishedPosts } from '@/lib/posts';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   return { title: t((await params).lang as Lang).blogTitle };
@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function Blog({ params }: { params: Promise<{ lang: string }> }) {
   const lang = (await params).lang as Lang;
   const d = t(lang);
-  const posts = getAllPosts();
+  const posts = getPublishedPosts();
   return (
     <>
       <h1>{d.blogTitle}</h1>

@@ -2,12 +2,12 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getAllPosts, parsePost } from '@/lib/posts';
+import { getAllPosts, getPost, getPublishedPosts, parsePost } from '@/lib/posts';
 
 describe('posts', () => {
   it('parses front matter and markdown', () => {
     const p = parsePost('a', '---\ntitle: T: sub\ndate: 2026-12-10\nlang: ja\n---\n# H\n\ntext');
-    expect(p).toMatchObject({ slug: 'a', title: 'T: sub', date: '2026-12-10', lang: 'ja', summary: '' });
+    expect(p).toMatchObject({ slug: 'a', title: 'T: sub', date: '2026-12-10', lang: 'ja', summary: '', draft: false });
     expect(p.html).toContain('<h1>H</h1>');
   });
 
@@ -24,9 +24,20 @@ describe('posts', () => {
     expect(getAllPosts(dir).map((p) => p.slug)).toEqual(['new', 'old']);
   });
 
-  it('loads the real posts', () => {
-    const posts = getAllPosts();
-    expect(posts.length).toBeGreaterThan(0);
-    expect(posts.map((p) => p.slug)).toContain('self-hosted-paas');
+  it('leaves drafts out of the site', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'posts-'));
+    writeFileSync(path.join(dir, 'pub.md'), '---\ntitle: P\ndate: 2026-01-01\nlang: ja\ndraft: false\n---\nx');
+    writeFileSync(path.join(dir, 'wip.md'), '---\ntitle: W\ndate: 2026-12-01\nlang: ja\ndraft: true\n---\nx');
+    expect(getAllPosts(dir).map((p) => p.slug)).toEqual(['wip', 'pub']);
+    expect(getPublishedPosts(dir).map((p) => p.slug)).toEqual(['pub']);
+    expect(getPost('wip', dir)).toBeUndefined();
+    expect(getPost('pub', dir)?.title).toBe('P');
+    expect(() => parsePost('a', '---\ntitle: T\ndate: 2026-01-01\nlang: ja\ndraft: yes\n---\nx')).toThrow(/draft/);
+  });
+
+  it('loads the real posts; the first post stays a draft until reviewed', () => {
+    const first = getAllPosts().find((p) => p.slug === 'self-hosted-paas');
+    expect(first?.draft).toBe(true);
+    expect(getPublishedPosts().map((p) => p.slug)).not.toContain('self-hosted-paas');
   });
 });

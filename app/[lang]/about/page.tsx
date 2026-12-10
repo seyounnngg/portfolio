@@ -31,6 +31,8 @@ export default async function About({ params }: { params: Promise<{ lang: string
       <Entries items={a.education} empty={d.tbd} />
       <h2>{d.certifications}</h2>
       <Entries items={a.certifications} empty={d.tbd} />
+      <h2>{d.languages}</h2>
+      <Entries items={a.languages} empty={d.tbd} />
       <h2>{d.skills}</h2>
       <dl className="skills">
         {a.skills.map((s) => (

@@ -6,6 +6,7 @@
 //   date: 2026-12-10
 //   lang: ja
 //   summary: 一行の説明
+//   draft: true      (optional: not built or listed)
 //   ---
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -13,7 +14,7 @@ import { marked } from 'marked';
 
 export const POSTS_DIR = path.join(/* turbopackIgnore: true */ process.cwd(), 'content', 'blog');
 
-export type PostMeta = { slug: string; title: string; date: string; lang: string; summary: string };
+export type PostMeta = { slug: string; title: string; date: string; lang: string; summary: string; draft: boolean };
 export type Post = PostMeta & { html: string };
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -30,16 +31,21 @@ export function parsePost(slug: string, source: string): Post {
     if (!meta[key]) throw new Error(`${slug}: front matter needs "${key}"`);
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${slug}: date must be YYYY-MM-DD`);
+  if (meta.draft !== undefined && meta.draft !== 'true' && meta.draft !== 'false') {
+    throw new Error(`${slug}: draft must be true or false`);
+  }
   return {
     slug,
     title: meta.title,
     date: meta.date,
     lang: meta.lang,
     summary: meta.summary ?? '',
+    draft: meta.draft === 'true',
     html: marked.parse(m[2], { async: false }),
   };
 }
 
+/** All posts including drafts, newest first. */
 export function getAllPosts(dir: string = POSTS_DIR): Post[] {
   return readdirSync(/* turbopackIgnore: true */ dir)
     .filter((f) => f.endsWith('.md'))
@@ -51,6 +57,12 @@ export function getAllPosts(dir: string = POSTS_DIR): Post[] {
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)));
 }
 
+/** Posts that are built and listed on the site (drafts left out). */
+export function getPublishedPosts(dir: string = POSTS_DIR): Post[] {
+  return getAllPosts(dir).filter((p) => !p.draft);
+}
+
+/** A published post, or undefined (drafts are never served). */
 export function getPost(slug: string, dir: string = POSTS_DIR): Post | undefined {
-  return getAllPosts(dir).find((p) => p.slug === slug);
+  return getPublishedPosts(dir).find((p) => p.slug === slug);
 }

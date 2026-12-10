@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { LANGS, type Lang, t } from '@/lib/i18n';
-import { getAllPosts, getPost } from '@/lib/posts';
+import { getPublishedPosts, getPost } from '@/lib/posts';
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return LANGS.flatMap((lang) => getAllPosts().map((p) => ({ lang, slug: p.slug })));
+  return LANGS.flatMap((lang) => getPublishedPosts().map((p) => ({ lang, slug: p.slug })));
 }
 
 type Params = Promise<{ lang: string; slug: string }>;
