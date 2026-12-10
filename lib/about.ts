@@ -27,7 +27,7 @@ const ja: About = {
       text: '大韓民国陸軍にて兵役（通信兵）',
       note: 'うち2022年11月から8か月間、国連南スーダン共和国ミッション（UNMISS）韓国軍ハンビッ部隊の一員として南スーダンに派遣。部隊の通信運用を担当',
     },
-    { period: '2023.12 から6か月間', text: 'オーストラリアにてワーキングホリデー', note: '英語圏での生活を経験' },
+    { period: '2023.12 から6か月間', text: 'オーストラリアにてワーキングホリデー', note: 'メキシカンレストランでホールスタッフ（Front of House）として勤務し、英語での接客を経験' },
   ],
   certifications: [
     { period: '2026.01', text: 'AWS Certified Cloud Practitioner' },
@@ -63,7 +63,7 @@ const ko: About = {
       text: '대한민국 육군 병역(통신병)',
       note: '그중 2022년 11월부터 8개월간 유엔 남수단 임무단(UNMISS) 한빛부대로 남수단 파병. 부대 통신 운용 담당',
     },
-    { period: '2023.12부터 6개월간', text: '호주 워킹홀리데이', note: '영어권 생활 경험' },
+    { period: '2023.12부터 6개월간', text: '호주 워킹홀리데이', note: '멕시칸 레스토랑에서 홀 스태프(Front of House)로 근무하며 영어로 고객 응대' },
   ],
   certifications: [
     { period: '2026.01', text: 'AWS Certified Cloud Practitioner' },
