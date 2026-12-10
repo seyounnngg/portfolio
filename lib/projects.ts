@@ -83,6 +83,27 @@ const ja: Project[] = [
     stack: ['Python', 'FastAPI', 'SQLite', 'Ollama', 'faster-whisper', 'Telegram Bot API', 'DevOps Hub でデプロイ'],
     repoUrl: 'https://github.com/seyounnngg/inbox-bot',
   },
+  {
+    id: 'study',
+    title: 'study — PDF資料の学習アプリ',
+    summary: 'PDFをアップロードすると、ページごとの韓国語訳・やさしい説明・概念カード・AIチューターで読めるようにする個人用Webアプリ。DevOps Hubで運用している。',
+    problem: [
+      'PDF資料を、ページごとの韓国語訳とやさしい説明で読みたかった。',
+      '無料枠のAPIキーには上限があり、1つの機能が使いすぎると他の機能まで止まってしまう。',
+    ],
+    did: [
+      'PDFからページごとにテキストを取り出し、翻訳・やさしい説明・概念カードを生成。AIチューターは表示中のページを踏まえて答え、画像の添付と複数のチャットに対応。',
+      'Gemini APIを機能ごとに別のキー（各3本）で順番に使い、ある機能のキーがすべて失敗したら、他の機能の正常で一番使われていないキーで代わりに処理。混雑（503）のときだけ指数バックオフで再試行し、キーごとの状態を画面に表示。',
+      '再起動後に翻訳を途中から再開、長い文書の概念は分割して生成。数式（LaTeX）表示、ライブラリ全体の検索、Markdown・PDFへの書き出し、ホーム画面への追加に対応。',
+      'DevOps Hubで公開し、パスワードで保護。データはボリュームに保存。',
+    ],
+    result: [
+      '2026年9月1日〜11月14日に、マージを除いて70コミットで機能を追加。',
+      'サーバー移行のとき、文書20件・ファイル117個をsha256で照合し、欠けなく移した。',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini API', 'react-pdf', 'KaTeX', 'DevOps Hub でデプロイ'],
+    repoUrl: 'https://github.com/seyounnngg/study-app',
+  },
 ];
 
 const ko: Project[] = [
@@ -153,6 +174,27 @@ const ko: Project[] = [
     ],
     stack: ['Python', 'FastAPI', 'SQLite', 'Ollama', 'faster-whisper', 'Telegram Bot API', 'DevOps Hub로 배포'],
     repoUrl: 'https://github.com/seyounnngg/inbox-bot',
+  },
+  {
+    id: 'study',
+    title: 'study — PDF 자료 공부 앱',
+    summary: 'PDF를 올리면 페이지별 한국어 번역·쉬운 설명·개념 카드·AI 튜터로 읽을 수 있게 해 주는 개인용 웹앱. DevOps Hub로 운영 중.',
+    problem: [
+      'PDF 자료를 페이지별 한국어 번역과 쉬운 설명으로 읽고 싶었다.',
+      '무료 등급 API 키에는 한도가 있어서, 한 기능이 많이 쓰면 다른 기능까지 멈춘다.',
+    ],
+    did: [
+      'PDF에서 페이지별로 텍스트를 뽑아 번역·쉬운 설명·개념 카드를 생성. AI 튜터는 보고 있는 페이지를 알고 답하고, 이미지 첨부와 여러 채팅방을 지원.',
+      'Gemini API를 기능마다 다른 키(각 3개)로 돌아가며 쓰고, 한 기능의 키가 모두 실패하면 다른 기능의 정상 키 중 가장 덜 쓴 키로 대신 처리. 혼잡(503)일 때만 지수 백오프로 재시도하고, 키별 상태를 화면에 표시.',
+      '재시작 후 번역 이어하기, 긴 문서의 개념은 나눠서 생성. 수식(LaTeX) 표시, 자료실 전체 검색, 마크다운·PDF 내보내기, 홈 화면에 추가 지원.',
+      'DevOps Hub로 공개하고 비밀번호로 보호. 데이터는 볼륨에 저장.',
+    ],
+    result: [
+      '2026년 9월 1일~11월 14일, 머지 제외 70개 커밋으로 기능 추가.',
+      '서버 이전 때 문서 20개·파일 117개를 sha256으로 대조해 빠짐없이 옮겼다.',
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Gemini API', 'react-pdf', 'KaTeX', 'DevOps Hub로 배포'],
+    repoUrl: 'https://github.com/seyounnngg/study-app',
   },
 ];
 
